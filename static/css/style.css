@@ -1,0 +1,162 @@
+:root {
+    --primary: #7C4A2D;
+    --secondary: #3F2A1D;
+    --accent: #C9A46A;
+    --background: #FBF7F2;
+    --card-bg: #EFE6DA;
+    --text: #2A1A12;
+    --text-muted: #5C4B41;
+}
+
+[data-bs-theme="dark"] {
+    --primary: #A47148;
+    --secondary: #5C3D2E;
+    --accent: #E0C08A;
+    --background: #1A120D;
+    --card-bg: #2A1C14;
+    --text: #F5EBDD;
+    --text-muted: #BCAAA4;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.font-arabic { font-family: 'Noto Kufi Arabic', sans-serif; }
+.font-vazirmatn { font-family: 'Vazirmatn', sans-serif; }
+
+/* Navbar */
+.custom-navbar {
+    background-color: rgba(var(--background), 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201, 164, 106, 0.2);
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hero */
+.hero-section {
+    background: linear-gradient(to bottom, transparent, var(--background));
+    overflow: hidden;
+}
+
+.hero-icon {
+    width: 80px;
+    height: 80px;
+    background-color: rgba(201, 164, 106, 0.1);
+    color: var(--primary);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cards */
+.book-card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(124, 74, 45, 0.15) !important;
+}
+
+.card-img-wrapper {
+    aspect-ratio: 2/3;
+    background-color: #ddd;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.book-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.book-card:hover .overlay {
+    opacity: 1;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-outline-custom {
+    color: var(--text);
+    border-color: rgba(201, 164, 106, 0.3);
+}
+
+.btn-outline-custom:hover, .btn-outline-custom.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Exam Styles */
+.option-btn {
+    text-align: right; /* RTL support */
+    border: 2px solid rgba(201, 164, 106, 0.2);
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text);
+    transition: all 0.2s;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background-color: rgba(124, 74, 45, 0.05);
+}
+
+.option-btn.correct {
+    border-color: #198754;
+    background-color: rgba(25, 135, 84, 0.1);
+    color: #198754;
+}
+
+.option-btn.wrong {
+    border-color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+/* Utility */
+.category-scroll {
+    scrollbar-width: none;
+}
+.category-scroll::-webkit-scrollbar {
+    display: none;
+}

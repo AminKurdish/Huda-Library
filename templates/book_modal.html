@@ -1,0 +1,54 @@
+<!-- Book Details Modal -->
+<div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 rounded-4 overflow-hidden">
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-3 bg-white p-2 rounded-circle shadow-sm" data-bs-dismiss="modal" aria-label="Close"></button>
+            
+            <div class="row g-0">
+                <div class="col-md-5 bg-light position-relative">
+                    <img id="modalBookCover" src="" class="w-100 h-100 object-fit-cover" alt="Book Cover">
+                </div>
+                <div class="col-md-7">
+                    <div class="modal-body p-4 p-md-5 d-flex flex-column h-100">
+                        <div class="mb-auto">
+                            <span id="modalBookCat" class="badge bg-primary-subtle text-primary mb-2">Category</span>
+                            <h2 id="modalBookTitle" class="fw-bold mb-2">Book Title</h2>
+                            <p class="text-muted d-flex align-items-center gap-2 mb-4">
+                                <i data-lucide="user" width="18"></i> <span id="modalBookAuthor">Author</span>
+                            </p>
+
+                            <div class="row g-2 mb-4">
+                                <div class="col-6">
+                                    <div class="p-3 bg-light rounded-3 border">
+                                        <small class="text-uppercase text-muted fw-bold" style="font-size: 0.7rem;">{{ t.book.publishedYear }}</small>
+                                        <div class="fw-bold" id="modalBookYear">1445</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 bg-light rounded-3 border">
+                                        <small class="text-uppercase text-muted fw-bold" style="font-size: 0.7rem;">{{ t.book.pages }}</small>
+                                        <div class="fw-bold" id="modalBookPages">300</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p id="modalBookDesc" class="text-secondary">Description...</p>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex mt-4">
+                            <button class="btn btn-primary rounded-3 flex-fill py-3 fw-bold">
+                                <i data-lucide="eye" class="me-2"></i> {{ t.book.readOnline }}
+                            </button>
+                            <button id="examBtn" class="btn btn-warning text-white rounded-3 flex-fill py-3 fw-bold d-none" onclick="startExam()">
+                                <i data-lucide="clipboard-list" class="me-2"></i> {{ t.book.exam }}
+                            </button>
+                            <button class="btn btn-outline-custom rounded-3 px-4 py-3" onclick="shareBook()" title="{{ t.book.share }}">
+                                <i data-lucide="share-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+<!-- Exam Modal -->
+<div class="modal fade" id="examModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-primary">{{ t.exam.title }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="resetExam()"></button>
+            </div>
+            
+            <div class="modal-body p-4">
+                <!-- Intro Screen -->
+                <div id="examIntro" class="text-center">
+                    <div class="bg-primary-subtle text-primary rounded-circle p-3 d-inline-block mb-3">
+                        <i data-lucide="award" width="48" height="48"></i>
+                    </div>
+                    <h4>{{ t.exam.startMessage }}</h4>
+                    <p class="text-muted"><span id="totalQuestionsIntro">0</span> {{ t.exam.questionsCount }}</p>
+                    <button class="btn btn-primary w-100 py-3 rounded-3 mt-3 fw-bold" onclick="runExam()">
+                        {{ t.exam.startExam }}
+                    </button>
+                </div>
+
+                <!-- Question Screen -->
+                <div id="examQuestion" class="d-none">
+                    <div class="progress mb-4" style="height: 6px;">
+                        <div id="progressBar" class="progress-bar bg-primary" role="progressbar" style="width: 0%"></div>
+                    </div>
+                    <h5 id="questionText" class="fw-bold mb-4 lh-base">Question Text?</h5>
+                    <div id="optionsContainer" class="d-grid gap-3">
+                        <!-- Options injected via JS -->
+                    </div>
+                    <button id="nextQBtn" class="btn btn-secondary w-100 mt-4 py-3 rounded-3 d-none" onclick="nextQuestion()">
+                        {{ t.exam.next }} <i data-lucide="arrow-right" class="ms-1"></i>
+                    </button>
+                </div>
+
+                <!-- Result Screen -->
+                <div id="examResult" class="d-none text-center">
+                    <div class="position-relative d-inline-block mb-4">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#e9ecef" stroke-width="10"/>
+                            <circle id="scoreCircle" cx="60" cy="60" r="54" fill="none" stroke="#198754" stroke-width="10" stroke-dasharray="339.292" stroke-dashoffset="339.292" transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 1s ease;"/>
+                        </svg>
+                        <div class="position-absolute top-50 start-50 translate-middle text-center">
+                            <h3 class="mb-0 fw-bold" id="finalScore">0%</h3>
+                        </div>
+                    </div>
+                    <h4 id="passFailMsg" class="fw-bold mb-4">Passed</h4>
+                    <button class="btn btn-outline-primary w-100 py-3 rounded-3" data-bs-dismiss="modal">
+                        {{ t.exam.close }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

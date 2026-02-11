@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center py-5 position-relative">
+    <div class="container position-relative z-2">
+        <div class="hero-icon mb-4 animate-bounce-slow">
+            <i data-lucide="book-open" width="48" height="48"></i>
+        </div>
+        <h1 class="display-4 fw-bold text-primary mb-3">{{ t.hero.title }}</h1>
+        <p class="lead text-muted mb-5 mx-auto" style="max-width: 700px;">
+            {{ t.hero.subtitle }}
+        </p>
+        <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg">
+            {{ t.hero.cta }}
+        </a>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section id="library" class="py-5 bg-light-subtle">
+    <div class="container">
+        <div class="filter-bar bg-white p-4 rounded-4 shadow-sm border border-secondary-subtle d-md-flex align-items-center justify-content-between mb-5">
+            <div class="position-relative flex-grow-1 mb-3 mb-md-0 me-md-4">
+                <i data-lucide="search" class="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input type="text" id="searchInput" class="form-control form-control-lg border-0 bg-light ps-5" placeholder="{{ t.filters.searchPlaceholder }}">
+            </div>
+            <div class="d-flex gap-2 overflow-auto category-scroll">
+                <button class="btn btn-primary rounded-pill px-4 text-nowrap filter-btn active" data-cat="All">{{ t.filters.allCategories }}</button>
+                {% for cat in categories %}
+                    {% if cat != 'All' %}
+                    <button class="btn btn-outline-custom rounded-pill px-4 text-nowrap filter-btn" data-cat="{{ cat }}">{{ cat }}</button>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Book Grid -->
+        <div class="row g-4" id="bookGrid">
+            {% for book in books %}
+            <div class="col-6 col-md-4 col-lg-3 book-item" data-title="{{ book.title }}" data-author="{{ book.author }}" data-cat="{{ book.category }}">
+                <div class="card book-card h-100 border-0 shadow-sm" onclick="openBookModal('{{ book.id }}')">
+                    <div class="card-img-wrapper position-relative overflow-hidden">
+                        <img src="{{ book.coverUrl }}" class="card-img-top" alt="{{ book.title }}" loading="lazy">
+                        <div class="overlay d-flex align-items-end p-3">
+                            <span class="badge bg-primary">{{ t.book.readNow }}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-secondary-subtle text-primary mb-2">{{ book.category }}</span>
+                        <h5 class="card-title fw-bold text-truncate">{{ book.title }}</h5>
+                        <p class="card-text text-muted small">{{ book.author }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div id="noResults" class="text-center py-5 d-none">
+            <i data-lucide="search" width="48" class="text-muted mb-3"></i>
+            <p class="text-muted">No results found.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

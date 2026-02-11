@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KitabAlHuda | Islamic Library</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{{ 'font-arabic' if lang == 'ar' else 'font-vazirmatn' }}">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('home') }}">
+                <div class="brand-icon"><i data-lucide="book-open"></i></div>
+                <span class="fw-bold text-primary">KitabAlHuda</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('home') }}">{{ t.nav.home }}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}#library">{{ t.nav.library }}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('student') }}">{{ t.nav.student }}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">{{ t.nav.contact }}</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <button id="theme-toggle" class="btn btn-icon rounded-circle">
+                        <i data-lucide="moon" id="theme-icon"></i>
+                    </button>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-custom rounded-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i data-lucide="globe" class="me-1"></i> {{ 'كوردي' if lang == 'ar' else 'عربي' }}
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('set_lang', lang='ar') }}">عربي</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('set_lang', lang='ku') }}">کوردی</a></li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-primary rounded-pill px-4">
+                        {{ t.nav.login }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer py-5 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center gap-2 text-primary mb-3">
+                        <i data-lucide="book-open"></i>
+                        <span class="fw-bold fs-4">KitabAlHuda</span>
+                    </div>
+                    <p class="text-muted">{{ t.hero.subtitle }}</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">{{ t.footer.links }}</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li><a href="#">{{ t.nav.home }}</a></li>
+                        <li><a href="#">{{ t.nav.library }}</a></li>
+                        <li><a href="#">{{ t.nav.about }}</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">{{ t.nav.contact }}</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="social-btn"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="social-btn"><i data-lucide="message-circle"></i></a>
+                        <a href="#" class="social-btn"><i data-lucide="github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-4 border-top border-secondary-subtle text-muted">
+                {{ t.footer.rights }}
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    {% include 'book_modal.html' %}
+    {% include 'exam_modal.html' %}
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Pass Translations to JS
+        const TRANS = {{ t.exam | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
